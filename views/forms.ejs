@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Form Validation</title>
+    <style>
+        .error-text { color: red; font-size: 0.8rem; }
+        .header-bg { background-color: #fdf2d0; padding: 10px; margin-bottom: 20px; }
+    </style>
+</head>
+<body class="container mt-5">
+
+    <div class="header-bg">
+        <h2>Form Validation</h2>
+    </div>
+
+    <form action="/submit" method="POST" class="w-50">
+        <!-- User Name -->
+        <div class="row mb-3">
+            <label class="col-sm-3 col-form-label text-end">User Name :</label>
+            <div class="col-sm-9">
+                <input type="text" name="username" class="form-control" value="<%= oldData.username || '' %>">
+                <% const userError = errors.find(e => e.path === 'username') %>
+                <% if (userError) { %> <span class="error-text"><%= userError.msg %></span> <% } %>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="row mb-3">
+            <label class="col-sm-3 col-form-label text-end">Email :</label>
+            <div class="col-sm-9">
+                <input type="text" name="email" class="form-control" value="<%= oldData.email || '' %>">
+                <% const emailError = errors.find(e => e.path === 'email') %>
+                <% if (emailError) { %> <span class="error-text"><%= emailError.msg %></span> <% } %>
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div class="row mb-3">
+            <label class="col-sm-3 col-form-label text-end">Password :</label>
+            <div class="col-sm-9">
+                <input type="password" name="password" class="form-control">
+                <% const passError = errors.find(e => e.path === 'password') %>
+                <% if (passError) { %> <span class="error-text"><%= passError.msg %></span> <% } %>
+            </div>
+        </div>
+
+        <!-- Age -->
+        <div class="row mb-3">
+            <label class="col-sm-3 col-form-label text-end">Age :</label>
+            <div class="col-sm-9">
+                <input type="number" name="age" class="form-control" value="<%= oldData.age || '' %>">
+                <% const ageError = errors.find(e => e.path === 'age') %>
+                <% if (ageError) { %> <span class="error-text"><%= ageError.msg %></span> <% } %>
+            </div>
+        </div>
+
+     
+        <div class="row mb-3">
+            <label class="col-sm-3 col-form-label text-end">City :</label>
+            <div class="col-sm-9">
+                <select name="usercity" class="form-control">
+                    <option value="">Select City</option>
+                    <option value="Delhi" <%= oldData.usercity === 'Lahore' ? 'selected' : '' %>>Lahore</option>
+                    <option value="Mumbai" <%= oldData.usercity === 'Karachi' ? 'selected' : '' %>>Karachi</option>
+                    <option value="Goa" <%= oldData.usercity === 'Islamabad' ? 'selected' : '' %>>Islamabad</option>
+                </select>
+                <% const cityError = errors.find(e => e.path === 'usercity') %>
+                <% if (cityError) { %> <span class="error-text"><%= cityError.msg %></span> <% } %>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-3"></div>
+            <div class="col-sm-9">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </div>
+    </form>
+
+</body>
+</html>
